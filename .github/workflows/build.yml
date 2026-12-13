@@ -1,0 +1,20 @@
+name: build-ipa
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          export SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          chmod +x build.sh
+          SDK_PATH="$SDK" ./build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: "*.ipa"
